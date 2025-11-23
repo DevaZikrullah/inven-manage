@@ -1,6 +1,6 @@
 import { DataSource } from 'typeorm';
 import * as dotenv from 'dotenv';
-import { User } from './users/user.entity';
+import { User } from './users/users.entity';
 
 dotenv.config(); // load .env
 

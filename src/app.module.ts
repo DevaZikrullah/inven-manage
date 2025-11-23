@@ -3,7 +3,9 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
-import { User } from './users/user.entity';
+import { User } from './users/users.entity';
+import { UomModule } from './uom/uom.module';
+import { Uom } from './uom/uom.entity';
 
 @Module({
   imports: [
@@ -18,12 +20,13 @@ import { User } from './users/user.entity';
         username: config.get<string>('DB_USERNAME'),
         password: config.get<string>('DB_PASSWORD'),
         database: config.get<string>('DB_NAME'),
-        entities: [User],
+        entities: [User, Uom],
         synchronize: true, // dev only
       }),
     }),
     UsersModule,
     AuthModule,
+    UomModule,
   ],
 })
 export class AppModule {}
